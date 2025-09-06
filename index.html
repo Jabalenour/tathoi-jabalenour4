@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tathoi & Jabalenur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      background: linear-gradient(135deg, #1a0026, #000033, #330033);
+      background-size: 400% 400%;
+      animation: bgMove 12s ease infinite;
+      position: relative;
+    }
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Caption style */
+    .danger-text {
+      font-size: 2rem;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff4da6, #ffcc00, #33ccff, #ff3300, #66ff66);
+      background-size: 500% 500%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 6s ease infinite, glow 2s infinite alternate, shake 3s infinite;
+      text-align: center;
+      margin: 10px 0;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 20px #ff4da6, 0 0 30px #ffcc00; }
+      to { text-shadow: 0 0 40px #33ccff, 0 0 50px #ff3300; }
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      50% { transform: translateX(3px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    /* Emoji animation */
+    .emoji, .petal {
+      position: absolute;
+      font-size: 30px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 5;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="flex items-center justify-center h-screen relative z-10">
+    <div class="flex flex-col items-center p-4 text-center">
+      
+      <!-- Main Caption -->
+      <h2 class="danger-text" id="mainCaption">
+        Tathoi 💖 Amar ridoy shudhu tomar... kokhono harate chaina tomake 🌙
+      </h2>
+
+      <!-- Buttons -->
+      <div class="flex gap-4 pt-[20px] items-center" id="buttons">
+        <button id="yesBtn"
+          class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-[20px] font-medium hover:bg-green-400 min-h-12 min-w-[75px] px-4 py-2 bg-green-500 text-white transition">
+          Hea ❤️
+        </button>
+        <button id="noBtn"
+          class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-[20px] font-medium transition hover:bg-red-700 h-12 min-w-[75px] w-auto px-4 py-2 bg-red-500 text-white">
+          Na 💔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="absolute bottom-2 w-full text-center text-gray-200 text-sm z-10">
+    Ei webpage ta ami sudhu <b>Tathoi</b> ke bhalobashar jonno baniyechi 💕 <br>
+    Amar ridoy shudhu tomar jonno... — <b>Jabalenur</b>
+  </footer>
+
+  <script type="module">
+    import confetti from 'https://cdn.skypack.dev/canvas-confetti';
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const mainCaption = document.getElementById("mainCaption");
+    const buttons = document.getElementById("buttons");
+
+    // Yes button event
+    yesBtn.addEventListener("click", () => {
+      mainCaption.textContent = "Tathoi 🌹 Tumi amar sopno, amar shukh, amar shobkichu 💖 Ami kokhono tomar chara thakte parbo na! 😘";
+
+      // Buttons hide
+      buttons.style.display = "none";
+
+      confetti();
+
+      // Emoji rain (one-time)
+      const emojis = ["❤️","💕","🌹","😘","💘","💖"];
+      for (let i = 0; i < 25; i++) createEmoji(emojis[Math.floor(Math.random() * emojis.length)]);
+
+      // Continuous rose petals rain
+      setInterval(() => {
+        createPetal("🌹");
+        createPetal("🥀");
+        createPetal("🌸");
+      }, 500);
+    });
+
+    // No button event (button palabe)
+    noBtn.addEventListener("click", (e) => {
+      const button = e.target;
+      const screenWidth = window.innerWidth;
+      const screenHeight = window.innerHeight;
+      const randomX = Math.random() * (screenWidth - button.offsetWidth);
+      const randomY = Math.random() * (screenHeight - button.offsetHeight);
+      button.style.position = 'absolute';
+      button.style.left = `${randomX}px`;
+      button.style.top = `${randomY}px`;
+    });
+
+    // One-time emoji rain
+    function createEmoji(symbol) {
+      const emoji = document.createElement("div");
+      emoji.classList.add("emoji");
+      emoji.textContent = symbol;
+      emoji.style.left = Math.random() * window.innerWidth + "px";
+      emoji.style.top = yesBtn.offsetTop + "px";
+      emoji.style.fontSize = Math.random() * 25 + 25 + "px";
+      emoji.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(emoji);
+      setTimeout(() => { emoji.remove(); }, 5000);
+    }
+
+    // Continuous rose petals
+    function createPetal(symbol) {
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      petal.textContent = symbol;
+      petal.style.left = Math.random() * window.innerWidth + "px";
+      petal.style.top = "-50px";
+      petal.style.fontSize = Math.random() * 20 + 20 + "px";
+      petal.style.animationDuration = (Math.random() * 5 + 4) + "s";
+      document.body.appendChild(petal);
+      setTimeout(() => { petal.remove(); }, 9000);
+    }
+  </script>
+</body>
+</html>
